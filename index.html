@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faizan Mehdi | Digital Space</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: #080d1b;
+    color: white;
+    overflow: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #176bba;
+    filter: blur(150px);
+    opacity: 0.2;
+    top: -150px;
+    left: -100px;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: #8536c9;
+    filter: blur(150px);
+    opacity: 0.2;
+    bottom: -150px;
+    right: -100px;
+}
+
+.card {
+    position: relative;
+    z-index: 1;
+    width: 90%;
+    max-width: 480px;
+    padding: 40px 30px;
+    text-align: center;
+    background: rgba(17, 29, 50, 0.85);
+    border: 1px solid rgba(96, 216, 255, 0.3);
+    border-radius: 25px;
+    box-shadow: 0 0 40px rgba(40, 160, 255, 0.12);
+    backdrop-filter: blur(15px);
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.logo {
+    font-size: 14px;
+    color: #60d8ff;
+    letter-spacing: 5px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+.avatar {
+    width: 95px;
+    height: 95px;
+    margin: auto;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, #176bba, #963be0);
+    border: 3px solid #60d8ff;
+    box-shadow: 0 0 25px #248dcb;
+}
+
+h1 {
+    margin-top: 25px;
+    font-size: 32px;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    color: #60d8ff;
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+.id {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 10px 22px;
+    border-radius: 30px;
+    background: #1b3150;
+    color: #70dfff;
+    border: 1px solid #306a99;
+    font-size: 14px;
+}
+
+.description {
+    margin-top: 25px;
+    color: #aab7cc;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+button {
+    flex: 1;
+    padding: 13px 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.primary {
+    background: #60d8ff;
+    color: #081323;
+}
+
+.secondary {
+    background: #243957;
+    color: white;
+}
+
+button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px #248dcb66;
+}
+
+.message {
+    margin-top: 25px;
+    color: #60d8ff;
+    font-size: 13px;
+    min-height: 20px;
+}
+
+footer {
+    margin-top: 30px;
+    font-size: 11px;
+    color: #65758e;
+    letter-spacing: 1px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="logo">FM.DEV</div>
+
+    <div class="avatar">FM</div>
+
+    <h1>FAIZAN MEHDI</h1>
+
+    <div class="subtitle">
+        Developer in Progress 🚀
+    </div>
+
+    <div class="id">
+        🎓 SAP ID: 57199
+    </div>
+
+    <p class="description">
+        Welcome to my digital universe!
+        <br>
+        Passionate about technology, coding,
+        creativity and turning ideas into reality.
+    </p>
+
+    <div class="buttons">
+
+        <button class="primary"
+        onclick="welcomeMessage()">
+            Say Hello 👋
+        </button>
+
+        <button class="secondary"
+        onclick="changeTheme()">
+            Change Theme 🎨
+        </button>
+
+    </div>
+
+    <div class="message" id="message">
+        System Ready • Welcome Visitor
+    </div>
+
+    <footer>
+        © 2026 FAIZAN MEHDI
+        <br><br>
+        DESIGNED WITH ❤️ AND CODE
+    </footer>
+
+</div>
+
+<script>
+
+function welcomeMessage() {
+    document.getElementById("message").innerHTML =
+    "Hello! Thanks for visiting my space 🚀";
+}
+
+let themes = [
+    ["#080d1b", "#60d8ff"],
+    ["#100820", "#c084fc"],
+    ["#071a17", "#4ade80"],
+    ["#1b1020", "#fb923c"]
+];
+
+let currentTheme = 0;
+
+function changeTheme() {
+    currentTheme = (currentTheme + 1) % themes.length;
+
+    document.body.style.background =
+        themes[currentTheme][0];
+
+    document.querySelector(".subtitle").style.color =
+        themes[currentTheme][1];
+
+    document.querySelector(".logo").style.color =
+        themes[currentTheme][1];
+
+    document.getElementById("message").innerHTML =
+        "Theme successfully changed ✨";
+}
+
+</script>
+
+</body>
+</html>
